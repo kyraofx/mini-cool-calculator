@@ -2,7 +2,7 @@
 
 A responsive, framework-free calculator featuring three visual styles, light and dark themes, and support for mouse, touchscreen, and keyboard input.
 
-*Part of [The Workshop](https://github.com/kyraofx/workshop) — a collection of hands-on technical learning projects.*
+*Part of [Workshop](https://github.com/kyraofx/workshop) — a collection of hands-on technical learning projects.*
 
 **Category:** Web Development  
 **Learning Focus:** Interactive Web Development  
