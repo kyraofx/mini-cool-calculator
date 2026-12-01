@@ -74,8 +74,8 @@ The application provides standard calculator functionality alongside customizabl
 Clone the repository:
 
 ```bash
-git clone https://github.com/kyraofx/cool-calculator.git
-cd cool-calculator
+git clone https://github.com/kyraofx/mini-cool-calculator.git
+cd mini-cool-calculator
 ```
 
 Open `index.html` in your browser.
