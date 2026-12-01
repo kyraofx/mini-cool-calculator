@@ -67,7 +67,7 @@ The application provides standard calculator functionality alongside customizabl
 
 ### Live Demo
 
-[Try Cool Calculator](https://kyraofx.github.io/cool-calculator/)
+[Try Cool Calculator](https://kyraofx.github.io/mini-cool-calculator/)
 
 ### Run Locally
 
