@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-style="nexus">
   <head>
+    <!-- Page metadata, browser theme color, and the two identity-specific web fonts. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A calculator with futuristic, medieval, and kawaii styles, each with light and dark themes." />
@@ -15,7 +16,9 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- The calculator is one self-contained panel; JavaScript swaps its style and theme through data attributes on <html>. -->
     <main class="calculator" aria-label="Calculator">
+      <!-- Brand label and accessible light/dark theme control. -->
       <header class="calculator__header">
         <div class="brand" aria-hidden="true">
           <span class="brand__signal"></span>
@@ -48,6 +51,7 @@
         </button>
       </header>
 
+      <!-- Visual identity picker. aria-pressed exposes the currently selected style to assistive technology. -->
       <nav class="style-picker" aria-label="Calculator style">
         <button class="style-option is-selected" type="button" data-style-option="nexus" aria-pressed="true">
           <span class="style-option__glyph" aria-hidden="true">◇</span>
@@ -63,12 +67,14 @@
         </button>
       </nav>
 
+      <!-- Live result area. The history line shows the active or most recently completed expression. -->
       <div class="display" aria-live="polite" aria-atomic="true">
         <span class="display__status" id="display-status" aria-hidden="true">SYS / READY</span>
         <div id="history" class="history">&nbsp;</div>
         <output id="result">0</output>
       </div>
 
+      <!-- Calculator keypad. Data attributes let one JavaScript handler route numbers, operators, and utility actions. -->
       <div class="keys">
         <button class="key key--utility" data-action="clear">AC</button>
         <button class="key key--utility" data-action="delete" aria-label="Delete last digit">DEL</button>
@@ -96,6 +102,7 @@
       </div>
     </main>
 
+    <!-- All theme switching, calculator state, and input handling lives in this dependency-free script. -->
     <script src="script.js"></script>
   </body>
 </html>

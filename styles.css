@@ -1,3 +1,4 @@
+/* Nexus light-mode design tokens are the defaults used across shared components. */
 :root {
   color-scheme: light;
   font-family: "Orbitron", "Century Gothic", ui-monospace, monospace;
@@ -26,6 +27,7 @@
   color: var(--text);
 }
 
+/* Nexus dark mode swaps the shared tokens for charcoal surfaces and cyan glow. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --accent: #19e6cf;
@@ -51,6 +53,7 @@
   --grid-line: rgba(25, 230, 207, 0.035);
 }
 
+/* Aegis light and dark palettes use parchment, leather, and aged-brass colors. */
 :root[data-style="aegis"] {
   font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
   --accent: #9b5c27;
@@ -101,6 +104,7 @@
   --grid-line: rgba(212, 170, 92, 0.03);
 }
 
+/* Mochi light and dark palettes use blush pink, cream, and deep plum. */
 :root[data-style="mochi"] {
   font-family: "Nunito", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
   --accent: #ee6ea9;
@@ -151,6 +155,7 @@
   --grid-line: rgba(255, 130, 189, 0.035);
 }
 
+/* Global sizing and page canvas shared by every identity. */
 * {
   box-sizing: border-box;
 }
@@ -202,6 +207,7 @@ body::after {
   box-shadow: 0 0 0 40px rgba(var(--accent-rgb), 0.02);
 }
 
+/* Identity-specific page textures: parchment grain for Aegis and candy dots for Mochi. */
 :root[data-style="aegis"] body {
   background:
     repeating-linear-gradient(115deg, transparent 0 17px, rgba(80, 48, 24, 0.025) 17px 18px),
@@ -234,6 +240,7 @@ button {
   font: inherit;
 }
 
+/* Main calculator shell, including the glass panel, border, shadow, and technical trim. */
 .calculator {
   position: relative;
   width: min(100%, 382px);
@@ -283,6 +290,7 @@ button {
   opacity: 0.42;
 }
 
+/* Aegis reshapes the shell into a more angular, engraved panel. */
 :root[data-style="aegis"] .calculator {
   border-radius: 18px;
   background:
@@ -320,6 +328,7 @@ button {
   transform: rotate(45deg) scale(0.42);
 }
 
+/* Mochi softens the shell with larger curves, pink depth, and a heart detail. */
 :root[data-style="mochi"] .calculator {
   border-radius: 34px;
   background:
@@ -361,6 +370,7 @@ button {
   opacity: 0.58;
 }
 
+/* Header branding changes its marker and typography to match the active identity. */
 .calculator__header {
   min-height: 42px;
   padding: 0 3px 12px 5px;
@@ -427,6 +437,7 @@ button {
   transform: rotate(-45deg);
 }
 
+/* Custom sun/moon switch: the thumb position and icon emphasis communicate the active theme. */
 .theme-toggle {
   height: 32px;
   padding: 3px 7px;
@@ -518,6 +529,7 @@ button {
   transform: rotate(8deg);
 }
 
+/* Three-way identity selector with accessible focus, hover, and selected states. */
 .style-picker {
   margin: 0 0 12px;
   padding: 3px;
@@ -617,6 +629,7 @@ button {
   letter-spacing: 0.065em;
 }
 
+/* Digital display surface and its shared status, history, and result layout. */
 .display {
   position: relative;
   min-height: 132px;
@@ -666,6 +679,7 @@ button {
   content: "";
 }
 
+/* Aegis turns the display into an engraved parchment/metal readout. */
 :root[data-style="aegis"] .display {
   border-radius: 8px;
   background:
@@ -688,6 +702,7 @@ button {
   transform: rotate(45deg);
 }
 
+/* Mochi gives the display a rounder candy-panel treatment with heart decoration. */
 :root[data-style="mochi"] .display {
   border-radius: 24px;
   background:
@@ -714,6 +729,7 @@ button {
   font-size: 0.8rem;
 }
 
+/* Status and number typography are customized so every identity feels distinct. */
 .display__status {
   position: absolute;
   top: 12px;
@@ -806,6 +822,7 @@ button {
   letter-spacing: -0.045em;
 }
 
+/* Shared keypad grid and tactile key interactions. */
 .keys {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -850,6 +867,7 @@ button {
   transform: translateY(1px) scale(0.97);
 }
 
+/* Utility, operator, and equals keys use hierarchy to make common actions easy to scan. */
 .key--utility {
   color: var(--text-muted);
   background: var(--utility);
@@ -893,6 +911,7 @@ button {
   grid-column: span 2;
 }
 
+/* Aegis and Mochi override the shared key geometry and material treatment. */
 :root[data-style="aegis"] .key {
   border-radius: 7px;
   font-family: Georgia, "Palatino Linotype", serif;
@@ -932,6 +951,7 @@ button {
   background: linear-gradient(145deg, var(--accent-bright), var(--accent));
 }
 
+/* Responsive adjustments keep the panel usable on narrow phones and short screens. */
 @media (max-width: 420px) {
   body {
     padding: 14px;
@@ -985,6 +1005,7 @@ button {
   }
 }
 
+/* Respect the operating system setting for users who prefer minimal motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,3 +1,4 @@
+// Cache the interface elements that JavaScript updates or listens to.
 const resultDisplay = document.querySelector("#result");
 const historyDisplay = document.querySelector("#history");
 const keys = document.querySelector(".keys");
@@ -10,6 +11,8 @@ const displayStatus = document.querySelector("#display-status");
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 let hasSavedTheme = false;
 
+// Each visual identity supplies its display text and browser theme colors.
+// The larger palettes and component differences are defined in CSS.
 const styleDetails = {
   nexus: {
     name: "Nexus",
@@ -31,6 +34,7 @@ const styleDetails = {
   },
 };
 
+// Read a previously selected identity, falling back safely when storage is blocked.
 function getSavedStyle() {
   try {
     const savedStyle = window.localStorage.getItem("calculator-style");
@@ -40,6 +44,7 @@ function getSavedStyle() {
   }
 }
 
+// Keep the browser chrome color in sync with the current identity and light/dark mode.
 function updateThemeColor() {
   const style = document.documentElement.dataset.style || "nexus";
   const isDark = document.documentElement.dataset.theme === "dark";
@@ -48,6 +53,7 @@ function updateThemeColor() {
     : styleDetails[style].lightThemeColor;
 }
 
+// Apply an identity across the page, update accessible selector state, and optionally persist it.
 function applyStyle(style, savePreference = false) {
   const selectedStyle = styleDetails[style] ? style : "nexus";
   const details = styleDetails[selectedStyle];
@@ -74,6 +80,7 @@ function applyStyle(style, savePreference = false) {
   }
 }
 
+// Detect whether the user has an explicit saved theme preference.
 function getSavedTheme() {
   try {
     const savedTheme = window.localStorage.getItem("calculator-theme");
@@ -84,6 +91,7 @@ function getSavedTheme() {
   }
 }
 
+// Apply light or dark mode and keep the custom switch accessible and persistent.
 function applyTheme(theme, savePreference = false) {
   const isDark = theme === "dark";
 
@@ -102,9 +110,11 @@ function applyTheme(theme, savePreference = false) {
   }
 }
 
+// Restore saved choices on startup, otherwise follow the operating system theme.
 applyStyle(getSavedStyle());
 applyTheme(getSavedTheme() ?? (systemTheme.matches ? "dark" : "light"));
 
+// Identity and theme controls update appearance without touching calculator state.
 styleOptions.forEach((option) => {
   option.addEventListener("click", () => applyStyle(option.dataset.styleOption, true));
 });
@@ -118,6 +128,7 @@ systemTheme.addEventListener("change", (event) => {
   if (!hasSavedTheme) applyTheme(event.matches ? "dark" : "light");
 });
 
+// Core calculator state: the visible entry, saved operand, chosen operator, and history.
 let currentValue = "0";
 let storedValue = null;
 let operator = null;
@@ -131,12 +142,14 @@ const operatorSymbols = {
   "/": "÷",
 };
 
+// Limit floating-point noise and provide one consistent error representation.
 function formatNumber(value) {
   if (!Number.isFinite(value)) return "Error";
 
   return Number.parseFloat(value.toPrecision(12)).toString();
 }
 
+// Render the current value and either the active expression or completed history.
 function updateDisplay() {
   resultDisplay.value = currentValue;
 
@@ -149,6 +162,7 @@ function updateDisplay() {
   }
 }
 
+// Number and decimal entry handle fresh operands, errors, leading zeroes, and length limits.
 function inputNumber(number) {
   if (currentValue === "Error" || waitingForOperand) {
     if (storedValue === null && operator === null) historyText = "";
@@ -169,6 +183,7 @@ function inputDecimal() {
   }
 }
 
+// Perform the selected arithmetic operation; division by zero becomes the Error state.
 function calculate(left, right, selectedOperator) {
   switch (selectedOperator) {
     case "+": return left + right;
@@ -179,6 +194,7 @@ function calculate(left, right, selectedOperator) {
   }
 }
 
+// Store or chain operations when an operator is selected.
 function chooseOperator(nextOperator) {
   const inputValue = Number.parseFloat(currentValue);
 
@@ -202,6 +218,7 @@ function chooseOperator(nextOperator) {
   waitingForOperand = true;
 }
 
+// Complete the pending operation and save a readable expression in the history line.
 function equals() {
   if (operator === null || storedValue === null || waitingForOperand) return;
 
@@ -214,6 +231,7 @@ function equals() {
   waitingForOperand = true;
 }
 
+// Utility actions reset, edit, or convert the current entry.
 function clearCalculator() {
   currentValue = "0";
   storedValue = null;
@@ -232,6 +250,7 @@ function percent() {
   currentValue = formatNumber(Number.parseFloat(currentValue) / 100);
 }
 
+// Route every keypad button through its data-number, data-operator, or data-action value.
 function handleAction(target) {
   if (target.dataset.number !== undefined) inputNumber(target.dataset.number);
   if (target.dataset.operator) chooseOperator(target.dataset.operator);
@@ -243,11 +262,13 @@ function handleAction(target) {
   updateDisplay();
 }
 
+// Event delegation keeps pointer and touch handling to one listener for the whole keypad.
 keys.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (button) handleAction(button);
 });
 
+// Map physical keyboard input to the same buttons and logic used by pointer input.
 document.addEventListener("keydown", (event) => {
   const keyMap = {
     Enter: '[data-action="equals"]',
@@ -275,4 +296,5 @@ document.addEventListener("keydown", (event) => {
   window.setTimeout(() => button.classList.remove("is-active"), 100);
 });
 
+// Paint the initial zero and empty history line.
 updateDisplay();
